@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do you hate me?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .question {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 100px;
+        }
+
+        button {
+            padding: 20px 40px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 15px;
+            transition: transform 0.4s ease;
+            min-width: 150px;
+        }
+
+        #yes-btn {
+            background-color: #ff4444;
+            color: white;
+        }
+
+        #no-btn {
+            background-color: #44ff44;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="question">Do you hate me?</div>
+
+    <div class="buttons">
+        <button id="yes-btn">Yes</button>
+        <button id="no-btn">No</button>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+
+        let yesScale = 1;
+        let noScale = 1;
+
+        yesBtn.addEventListener('click', () => {
+            // Make Yes smaller (down to a minimum so it doesn't disappear)
+            yesScale = Math.max(0.3, yesScale - 0.3);
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // Make No bigger every time
+            noScale += 0.5;
+            noBtn.style.transform = `scale(${noScale})`;
+        });
+
+        // Removed the reset! Clicking "No" now does nothing to the sizes.
+        // You can delete or comment out the entire block below if you want.
+        /*
+        noBtn.addEventListener('click', () => {
+            yesScale = 1;
+            noScale = 1;
+            yesBtn.style.transform = 'scale(1)';
+            noBtn.style.transform = 'scale(1)';
+        });
+        */
+    </script>
+</body>
+</html>
